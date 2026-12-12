@@ -17,8 +17,8 @@
     <meta property="og:locale" content="ru_RU">
     <meta property="og:url" content="https://balandinatherapy.ru/">
     <meta property="og:image" content="https://balandinatherapy.ru/photo.jpg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
+    <meta property="og:image:width" content="2832">
+    <meta property="og:image:height" content="2832">
     <meta property="og:image:alt" content="Наталья Баландина — психолог-консультант, ЛОРП-практик">
 
     <!-- Twitter Cards для мессенджеров (Telegram, Slack, X) -->
@@ -28,8 +28,9 @@
     <meta name="twitter:image" content="https://balandinatherapy.ru/photo.jpg"> 
     <link rel="canonical" href="https://balandinatherapy.ru/">
 
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23FAF8F5%22/><text x=%2250%22 y=%2270%22 font-size=%2265%22 font-family=%22Georgia, serif%22 text-anchor=%22middle%22 fill=%22%237A8B6F%22>Н</text></svg>">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23FAF8F5%22/><text x=%2250%22 y=%2270%22 font-size=%2265%22 font-family=%22Georgia, serif%22 text-anchor=%22middle%22 fill=%22%237A8B6F%22>Н</text></svg>">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23FAF8F5%22/><text x=%2250%22 y=%2270%22 font-size=%2265%22 font-family=%22Georgia, serif%22 text-anchor=%22middle%22 fill=%22%237A8B6F%22>Н</text></svg>" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
     <script type="application/ld+json">
     {
@@ -46,8 +47,32 @@
       "areaServed": "Worldwide",
       "sameAs": [
         "https://t.me/NathalieBalandina",
+        "https://t.me/NathalieBalandina_bot",
+        "https://t.me/balandinatherapy",
         "https://vk.ru/nathaliebalandina",
         "https://www.b17.ru/balandinanathalie/?prt=76921"
+      ],
+      "alumniOf": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Красноярский государственный педагогический университет им. В.П. Астафьева (КГПУ)"
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Томский государственный университет (ТГУ)"
+        },
+        {
+          "@type": "EducationalOrganization",
+          "name": "Институт психотерапии и медицинской психологии им. Б.Д. Карвасарского"
+        }
+      ],
+      "knowsAbout": [
+        "Личностно-ориентированная реконструктивная психотерапия (ЛОРП)",
+        "Тревога и панические атаки",
+        "Профессиональное выгорание",
+        "Кризисы и сложности в отношениях",
+        "Личные границы",
+        "Групповая психологическая работа онлайн"
       ],
       "priceRange": "$$",
       "hasOfferCatalog": {
@@ -89,6 +114,18 @@
             "priceCurrency": "RUB",
             "availability": "https://schema.org/InStock",
             "url": "https://balandinatherapy.ru/#pricing"
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Закрытая психологическая онлайн-группа межличностного опыта",
+              "description": "20 онлайн-встреч по 3 часа в Zoom (суббота 10:00–13:00 МСК), 5–10 участников, два ведущих психолога. 3 000 ₽ за встречу (60 000 ₽ за весь цикл)."
+            },
+            "price": "60000",
+            "priceCurrency": "RUB",
+            "availability": "https://schema.org/InStock",
+            "url": "https://balandinatherapy.ru/gruppa.html"
           }
         ]
       }
@@ -211,10 +248,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-    <div class="page-loader" id="pageLoader">
-        <div class="page-loader__spinner"></div>
-    </div>
-
     <nav class="nav" id="nav">
         <a href="/" class="nav__logo">Наталья <span>Баландина</span></a>
         <ul class="nav__links">
@@ -283,7 +316,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 </div>
                 <div class="hero__photo">
                     <div class="hero__photo-frame">
-                        <img src="photo.jpg" alt="Наталья Баландина – психолог-консультант, ЛОРП-практик" class="hero__photo-img" width="380" height="480">
+                        <img src="photo.jpg" alt="Наталья Баландина – психолог-консультант, ЛОРП-практик" class="hero__photo-img" width="380" height="480" fetchpriority="high" decoding="async">
                     </div>
                 </div>
             </div>
@@ -856,13 +889,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </footer>
 
     <script>
-        // Page Loader
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                document.getElementById('pageLoader').classList.add('hidden');
-            }, 400);
-        });
-
         // Nav scroll effect
         const nav = document.getElementById('nav');
         window.addEventListener('scroll', () => {

@@ -260,9 +260,14 @@ def enrich_existing_post_html(post_path: str, seo_data: dict) -> bool:
 def is_valid_image_url(url: str | None) -> bool:
     if not url or url.strip() in ('{{IMAGE}}', 'None', '', 'null'):
         return False
-    if not url.strip().startswith('http'):
+    u = url.strip()
+    if 'telesco.pe' in u:
         return False
-    return True
+    if u.startswith('http'):
+        return True
+    if u.startswith('images/') and os.path.exists(os.path.join(BASE_DIR, u)):
+        return True
+    return False
 
 def optimize_and_save_image(image_url: str | None, post_id: str) -> str | None:
     if not image_url or not image_url.strip().startswith("http"):
@@ -289,6 +294,9 @@ def optimize_and_save_image(image_url: str | None, post_id: str) -> str | None:
             return local_rel
     except Exception as err:
         pass
+    # Не сохраняем временные ссылки Telegram CDN (telesco.pe), которые протухают (404)
+    if 'telesco.pe' in image_url:
+        return None
     return image_url
 
 def extract_image_url(msg) -> str | None:
@@ -315,6 +323,12 @@ def clean_text_div(text_div) -> None:
             img.decompose()
     for a in text_div.find_all('a'):
         href = a.get('href', '')
+        # Убираем служебный JS-артефакт экспорта Telegram
+        if a.has_attr('onclick'):
+            del a['onclick']
+        # Внутренняя ссылка на страницу группы вместо старого внешнего домена
+        if 'ronjina.ru/gruppa.html' in href:
+            a['href'] = '/gruppa.html'
         # Удаляем относительные ссылки поиска/хэштегов (?q=...) и пустые ссылки
         if href.startswith('?') or not a.get_text(strip=True):
             a.decompose()
@@ -336,6 +350,7 @@ def generate_sitemap(posts: list[str], total_pages: int) -> None:
 
     # Важные статические страницы
     static_pages = [
+        ('gruppa.html', '0.9', 'weekly'),
         ('education.html', '0.8', 'monthly'),
         ('privacy.html', '0.7', 'yearly'),
     ]
@@ -356,16 +371,18 @@ def generate_sitemap(posts: list[str], total_pages: int) -> None:
     with open(os.path.join(BASE_DIR, 'sitemap.xml'), 'w', encoding='utf-8') as f:
         f.write(sitemap)
 
+DEFAULT_OG_IMAGE = "https://balandinatherapy.ru/photo.jpg"
+
 def remove_image_from_article(article_html: str) -> str:
     soup = BeautifulSoup(article_html, 'html.parser')
     for hero in soup.find_all('div', class_='article-hero-image'):
         hero.decompose()
     for meta in soup.find_all('meta', property='og:image'):
-        meta.decompose()
+        meta['content'] = DEFAULT_OG_IMAGE
     for meta in soup.find_all('meta', attrs={'name': 'twitter:image'}):
-        meta.decompose()
+        meta['content'] = DEFAULT_OG_IMAGE
     html_str = str(soup)
-    html_str = re.sub(r'"image":\s*"[^"]*",?\s*', '', html_str, count=1)
+    html_str = re.sub(r'"image":\s*"[^"]*"', f'"image": "{DEFAULT_OG_IMAGE}"', html_str, count=1)
     html_str = re.sub(r'<div[^>]*class="article-hero-image"[^>]*>.*?</div>\s*', '', html_str, flags=re.DOTALL)
     return html_str
 
@@ -420,6 +437,39 @@ def generate_blog_page(page_num: int, cards: list[str], total_pages: int, raw_te
         'href="https://balandinatherapy.ru/blog.html"',
         f'href="https://balandinatherapy.ru/{cur_page_file}"'
     )
+    content = content.replace(
+        'content="https://balandinatherapy.ru/blog.html"',
+        f'content="https://balandinatherapy.ru/{cur_page_file}"'
+    )
+    # Уникальные title, description и rel="prev"/"next" для страниц пагинации
+    if page_num > 1:
+        content = content.replace(
+            '<title>Статьи и публикации | Наталья Баландина</title>',
+            f'<title>Статьи и публикации — Страница {page_num} | Наталья Баландина</title>'
+        )
+        content = content.replace(
+            'content="Статьи и публикации | Наталья Баландина"',
+            f'content="Статьи и публикации — Страница {page_num} | Наталья Баландина"'
+        )
+        content = content.replace(
+            'Экспертный блог психолога-консультанта Натальи Баландиной."',
+            f'Экспертный блог психолога-консультанта Натальи Баландиной. Страница {page_num}."'
+        )
+    rel_links = []
+    if page_num > 1:
+        prev_file = "blog.html" if page_num == 2 else f"blog-{page_num - 1}.html"
+        rel_links.append(f'    <link rel="prev" href="https://balandinatherapy.ru/{prev_file}">')
+    if page_num < total_pages:
+        next_file = f"blog-{page_num + 1}.html"
+        rel_links.append(f'    <link rel="next" href="https://balandinatherapy.ru/{next_file}">')
+    if rel_links:
+        rel_block = "\n".join(rel_links)
+        content = re.sub(
+            r'(<link[^>]*rel="canonical"[^>]*>)',
+            r'\1\n' + rel_block,
+            content,
+            count=1
+        )
     return content
 
 def clean_fallback_from_existing_post(post_path: str) -> bool:
@@ -574,6 +624,19 @@ def main() -> None:
         article_path = os.path.join(BASE_DIR, article_filename)
         
         raw_text = strip_hashtags(text_div.get_text(separator=' '))
+        # Пропускаем системные уведомления Telegram и слишком короткие пустые посты
+        service_markers = ('pinned a photo', 'Channel photo updated', 'Channel name was changed')
+        if any(m.lower() in (title + ' ' + raw_text).lower() for m in service_markers) or len(raw_text.strip()) < 80:
+            continue
+
+        # Убираем ведущие эмодзи из заголовка и обрезаем title до адекватной длины
+        clean_title_text = re.sub(r'^[\W_]+', '', title, flags=re.UNICODE).strip()
+        if len(clean_title_text) < 4:
+            first_sent = raw_text.split('.')[0].strip()
+            title = first_sent[:70].rsplit(' ', 1)[0] + ('...' if len(first_sent) > 70 else '')
+        elif len(title) > 75:
+            title = title[:72].rsplit(' ', 1)[0] + '...'
+
         excerpt = raw_text[:140].strip() + ("..." if len(raw_text) > 140 else "")
 
         if article_path in existing_posts:

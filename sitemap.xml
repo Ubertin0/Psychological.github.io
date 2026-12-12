@@ -7,6 +7,12 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://balandinatherapy.ru/gruppa.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://balandinatherapy.ru/education.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -229,19 +235,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://balandinatherapy.ru/post-648.html</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://balandinatherapy.ru/post-650.html</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://balandinatherapy.ru/post-649.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -319,13 +313,13 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://balandinatherapy.ru/post-632.html</loc>
+    <loc>https://balandinatherapy.ru/post-635.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://balandinatherapy.ru/post-635.html</loc>
+    <loc>https://balandinatherapy.ru/post-632.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -338,12 +332,6 @@
   </url>
   <url>
     <loc>https://balandinatherapy.ru/post-630.html</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://balandinatherapy.ru/post-628.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -416,12 +404,6 @@
   </url>
   <url>
     <loc>https://balandinatherapy.ru/post-616.html</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://balandinatherapy.ru/post-615.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

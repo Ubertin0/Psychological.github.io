@@ -30,5 +30,10 @@ Allow: /
 Disallow: /article-template.html
 Disallow: /post-*.html?*
 
+User-agent: Bingbot
+Allow: /
+Disallow: /article-template.html
+Disallow: /post-*.html?*
+
 Host: https://balandinatherapy.ru
 Sitemap: https://balandinatherapy.ru/sitemap.xml

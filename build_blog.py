@@ -566,6 +566,7 @@ def main() -> None:
         
     existing_posts = set(glob.glob(os.path.join(BASE_DIR, 'post-*.html')))
     new_posts_count = 0
+    new_post_urls = []
     all_cards = []
     seo_cache = load_seo_cache()
 
@@ -681,6 +682,7 @@ def main() -> None:
             with open(article_path, 'w', encoding='utf-8') as f:
                 f.write(article_html)
             new_posts_count += 1
+            new_post_urls.append(f"https://balandinatherapy.ru/{article_filename}")
             
         card_desc = excerpt
         if post_id in seo_cache and seo_cache[post_id].get('meta_description'):
@@ -822,7 +824,24 @@ def main() -> None:
         
     all_post_files = [c[1] for c in all_cards]
     generate_sitemap(all_post_files, total_pages)
+    if new_post_urls:
+        submit_indexnow(new_post_urls + ["https://balandinatherapy.ru/blog.html"])
     print(f"Успех: Сборка успешно завершена!")
+
+
+def submit_indexnow(url_list: list[str]) -> None:
+    key = "b4e9c7a28d1f4603a59c8e12f74b30d8"
+    payload = {
+        "host": "balandinatherapy.ru",
+        "key": key,
+        "keyLocation": f"https://balandinatherapy.ru/{key}.txt",
+        "urlList": url_list[:10000],
+    }
+    try:
+        resp = requests.post("https://api.indexnow.org/indexnow", json=payload, timeout=12)
+        print(f"IndexNow ping: HTTP {resp.status_code} ({len(url_list)} URL)")
+    except Exception as err:
+        print(f"IndexNow warning: {err}")
 
 if __name__ == "__main__":
     main()
